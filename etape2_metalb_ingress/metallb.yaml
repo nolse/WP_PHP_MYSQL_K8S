@@ -1,0 +1,23 @@
+# On crée deux ressources MetalLB :
+# 1. IPAddressPool : la plage d'IPs que MetalLB peut distribuer aux services LoadBalancer
+#    → on prend 192.168.49.100-200, dans le même sous-réseau que minikube (192.168.49.2)
+# 2. L2Advertisement : dit à MetalLB d'annoncer ces IPs en mode L2 (ARP)
+#    → sans ça, le pool existe mais personne ne sait qu'il est dispo sur le réseau
+
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: default-pool
+  namespace: metallb-system
+spec:
+  addresses:
+  - 192.168.49.100-192.168.49.200
+---
+apiVersion: metallb.io/v1beta1
+kind: L2Advertisement
+metadata:
+  name: default-l2
+  namespace: metallb-system
+spec:
+  ipAddressPools:
+  - default-pool

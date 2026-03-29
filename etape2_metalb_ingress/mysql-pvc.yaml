@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mysql-pvc
+  namespace: default
+spec:
+  accessModes:
+    # ReadWriteOnce = monté en lecture/écriture par un seul pod à la fois
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+

@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: phpmyadmin
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: phpmyadmin
+  template:
+    metadata:
+      labels:
+        app: phpmyadmin
+    spec:
+      containers:
+        - name: phpmyadmin
+          # Nom complet de l'image : phpmyadmin/phpmyadmin (pas library/phpmyadmin)
+          image: phpmyadmin/phpmyadmin:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+          env:
+            - name: PMA_HOST
+              # Pointe vers le service MySQL interne au cluster
+              value: mysql
+
